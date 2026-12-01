@@ -1,13 +1,13 @@
 # Estantería
 
-<<CI_BADGE>>
+[![CI](https://github.com/jukio/estanteria/actions/workflows/ci.yml/badge.svg)](https://github.com/jukio/estanteria/actions/workflows/ci.yml) [![Keep-alive](https://github.com/jukio/estanteria/actions/workflows/keep-alive.yml/badge.svg)](https://github.com/jukio/estanteria/actions/workflows/keep-alive.yml)
 
 Registro personal de lecturas. Cada usuario inicia sesión, añade libros (título, autor, notas), los mueve entre
 **Pendiente → Leyendo → Leído**, valora del 1 al 5 los que ha terminado, filtra y busca, y ve sus estadísticas
 (totales, valoración media y leídos este año). Cada usuario solo ve sus libros: lo garantiza Row Level Security en la base de datos.
 
-- Producción: <<URL_PRODUCCION>>
-- Usuario de prueba: <<USUARIO_PRUEBA>>
+- Producción: **https://estanteria-rho.vercel.app** (pública, sin login de Vercel)
+- Usuario de prueba: `prueba@estanteria.dev` (contraseña facilitada en la entrega). También puedes crear tu propia cuenta en [/registro](https://estanteria-rho.vercel.app/registro): no requiere confirmar el email.
 
 ## Stack
 

@@ -47,6 +47,7 @@ Una entrega se aprueba solo si **todas** las directrices obligatorias pasan.
 | D-33 | Hay al menos un test e2e (Playwright) del flujo principal: login, crear libro, cambiar estado, borrar.                                                                               |
 | D-34 | Los tests no dependen del orden ni de la hora real (fechas inyectadas o simuladas).                                                                                                  |
 | D-35 | Las Server Actions tienen tests con Supabase simulado: sin usuario no tocan el repositorio, la entrada inválida no llega al caso de uso y los errores internos no llegan al mensaje. |
+| D-36 | Los tests e2e no dejan datos residuales: cada test limpia lo que crea y un teardown global borra cualquier resto con prefijo `E2E`. Se verifica consultando la base tras la suite.   |
 
 ## 5. UX y accesibilidad
 

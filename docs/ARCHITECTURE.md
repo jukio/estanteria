@@ -49,10 +49,11 @@ Las reglas se aplican **dos veces a propósito**: en el dominio, para dar buenos
 
 ## Decisiones
 
-| #   | Decisión                             | Alternativa descartada                  | Motivo                                                                 |
-| --- | ------------------------------------ | --------------------------------------- | ---------------------------------------------------------------------- |
-| 1   | Supabase                             | Firebase                                | SQL relacional + RLS declarativo, y migraciones versionadas en el repo |
-| 2   | Server Actions + `useActionState`    | API Routes + fetch                      | Menos código, validación en servidor y funciona sin JS                 |
-| 3   | Hexagonal ligera                     | Llamar a Supabase desde los componentes | Testabilidad: el 90 % de la lógica se prueba sin red                   |
-| 4   | Enum en inglés, etiquetas en español | Enum en español                         | Código en inglés (D-51), la UI traduce                                 |
-| 5   | Vitest + Playwright                  | Jest                                    | Vitest es nativo ESM/TS y más rápido; Playwright cubre el flujo real   |
+| #   | Decisión                                                           | Alternativa descartada                  | Motivo                                                                                                             |
+| --- | ------------------------------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 1   | Supabase                                                           | Firebase                                | SQL relacional + RLS declarativo, y migraciones versionadas en el repo                                             |
+| 2   | Server Actions + `useActionState`                                  | API Routes + fetch                      | Menos código, validación en servidor y funciona sin JS                                                             |
+| 3   | Hexagonal ligera                                                   | Llamar a Supabase desde los componentes | Testabilidad: el 90 % de la lógica se prueba sin red                                                               |
+| 4   | Enum en inglés, etiquetas en español                               | Enum en español                         | Código en inglés (D-51), la UI traduce                                                                             |
+| 5   | Vitest + Playwright                                                | Jest                                    | Vitest es nativo ESM/TS y más rápido; Playwright cubre el flujo real                                               |
+| 6   | `/api/health` consulta Postgres directamente desde infraestructura | Pasar por `BookRepository`              | Es un chequeo de vida (keep-alive del plan Free), no un acceso a datos del producto; no debe depender de la sesión |

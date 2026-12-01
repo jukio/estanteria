@@ -13,7 +13,10 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "seed:demo": "node --experimental-strip-types scripts/seed-demo.mts",
+    "e2e:clean": "node --experimental-strip-types scripts/clean-e2e.mts",
+    "seed:demo:reset": "node --experimental-strip-types scripts/seed-demo.mts --reset"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -46,3 +46,6 @@ next-env.d.ts
 # playwright
 /playwright-report/
 /test-results/
+
+# e2e session (contains auth cookies)
+/e2e/.auth/

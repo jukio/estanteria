@@ -9,6 +9,32 @@ Registro personal de lecturas. Cada usuario inicia sesión, añade libros (títu
 - Producción: **https://estanteria-rho.vercel.app** (pública, sin login de Vercel)
 - Usuario de prueba: `prueba@estanteria.dev` (contraseña facilitada en la entrega). También puedes crear tu propia cuenta en [/registro](https://estanteria-rho.vercel.app/registro): no requiere confirmar el email.
 
+## Equipo de agentes
+
+La app se ha construido con un equipo de **tres agentes**.
+
+- El **orquestador** reparte el trabajo.
+- **Develop** programa cada tarea.
+- **Testing** revisa lo que entrega Develop contra unas **directrices** y le devuelve los fallos hasta que todo pasa.
+
+Índice completo en [`agents/`](agents/README.md).
+
+| Agente / documento | Archivo                                                               | Qué contiene                                                                |
+| ------------------ | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **Orquestador**    | [`AGENTS.md`](AGENTS.md) (+ [`CLAUDE.md`](CLAUDE.md), que lo importa) | Reparto de tareas, bucle de trabajo, aceptación y lecciones aprendidas      |
+| **Develop**        | [`.claude/agents/develop.md`](.claude/agents/develop.md)              | Cómo programar: arquitectura, convenciones, trampas de Next 16 y e2e        |
+| **Testing**        | [`.claude/agents/testing.md`](.claude/agents/testing.md)              | Cómo auditar: puertas, comprobaciones con evidencia y formato del veredicto |
+| **Directrices**    | [`docs/agents/DIRECTRICES.md`](docs/agents/DIRECTRICES.md)            | El contrato `D-01…D-54` que Develop cumple y Testing verifica               |
+| **Registro**       | [`docs/agents/LOG.md`](docs/agents/LOG.md)                            | Cada ronda real: qué se pidió, qué rechazó Testing y por qué                |
+
+```
+Orquestador ──► Develop ──► Testing ──► APROBADO ──► aceptación del orquestador ──► commit
+                  ▲            │
+                  └─RECHAZADO──┘  (fallos citando D-xx)
+```
+
+Los subagentes están en `.claude/agents/` porque es donde Claude Code los carga.
+
 ## Stack
 
 Next.js 16 (App Router, Server Actions, `src/proxy.ts`, Cache Components) · React 19 · TypeScript estricto · Tailwind v4 ·
@@ -27,16 +53,6 @@ src/components/      UI presentacional (props in, eventos out)
 ```
 
 Detalles y decisiones en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
-## Equipo de agentes
-
-El proyecto se ha construido con un bucle orquestador, desarrollador y revisor:
-
-- [AGENTS.md](AGENTS.md): orquestador y bucle de trabajo.
-- [.claude/agents/develop.md](.claude/agents/develop.md): programa cada tarea con sus tests.
-- [.claude/agents/testing.md](.claude/agents/testing.md): audita contra las directrices.
-- [docs/agents/DIRECTRICES.md](docs/agents/DIRECTRICES.md): contrato de calidad (`D-xx`).
-- [docs/agents/LOG.md](docs/agents/LOG.md): registro de rondas.
 
 ## Puesta en marcha
 

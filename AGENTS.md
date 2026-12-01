@@ -41,10 +41,12 @@ Supabase (Postgres + Auth + RLS) · Zod · Vitest + Testing Library · Playwrigh
 ```bash
 npm run dev            # servidor local
 npm run lint           # ESLint
-npm run typecheck      # tsc --noEmit
+npm run typecheck      # next typegen + tsc --noEmit
 npm test               # Vitest (unit + componentes)
 npm run test:coverage  # Vitest con cobertura
 npm run test:e2e       # Playwright (requiere .env.local y E2E_EMAIL/E2E_PASSWORD)
+npm run e2e:clean      # borra restos de e2e (títulos "E2E…") del usuario de prueba
+npm run seed:demo      # carga los libros demo si la cuenta está vacía (--reset para restaurarlos)
 npm run format         # Prettier
 npm run build          # build de producción
 ```
@@ -54,10 +56,13 @@ npm run build          # build de producción
 ```
           tarea                    entrega
 Orquestador ──► Develop ──────────────────► Testing
-     ▲                                          │
-     │   APROBADO                               │ RECHAZADO + fallos [D-xx]
-     └──────────────────────────────────────────┤
-                         Develop ◄──────────────┘  (máx. 3 rondas)
+     ▲    ▲                                     │
+     │    │      RECHAZADO + fallos [D-xx]      │
+     │    └─────────── Develop ◄────────────────┤
+     │                                          │ APROBADO
+     │   ACEPTADO          Aceptación           │
+     └──────────────── del orquestador ◄────────┘
+                       (lo mira funcionando)
 ```
 
 1. **Planificar**: divide la petición en tareas pequeñas e independientes, cada una con un criterio de aceptación verificable.
@@ -66,9 +71,23 @@ Orquestador ──► Develop ────────────────�
 3. **Enviar a Testing**: pásale **solo** qué tarea se hizo y qué archivos se tocaron, nunca el razonamiento de Develop.
    Así la revisión no queda condicionada.
 4. **Si RECHAZADO**: reenvía a Develop la lista literal de fallos `[D-xx]`. Repite.
-5. **Si hay 3 rondas sin aprobar**: para, analiza la causa (¿tarea mal definida? ¿directriz ambigua?) y replantea la tarea o la directriz.
+5. **Si hay 3 rechazos seguidos**: para, analiza la causa (¿tarea mal definida? ¿directriz ambigua?) y replantea la tarea o la directriz.
    No fuerces un aprobado.
-6. **Si APROBADO**: registra la ronda en `docs/agents/LOG.md`, haz commit con Conventional Commits y pasa a la siguiente tarea.
+6. **Si APROBADO → aceptación**: el orquestador mira el resultado **funcionando**, no el código.
+   - Abre la app en el navegador, en escritorio y a 360 px, en modo claro y oscuro.
+   - Comprueba los datos reales.
+   - Si encuentra un defecto, **anula el aprobado** con la evidencia y, si hace falta, crea una directriz nueva para que no se repita.
+7. **Si ACEPTADO**: registra la ronda en `docs/agents/LOG.md`, haz commit con Conventional Commits y pasa a la siguiente tarea.
+
+## Lecciones aprendidas (del LOG)
+
+Estas lecciones salen de rondas reales y por eso existen las directrices D-35 y D-36:
+
+| Ronda | Qué pasó                                                                                            | Regla que dejó                                                       |
+| ----- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| T2 r1 | El 100 % de cobertura ocultaba que las Server Actions (el código de seguridad) no tenían tests      | **D-35**: la cobertura mide lo que mide, no lo que importa           |
+| T3 r2 | Testing aprobó porque la limpieza de los e2e _existía_, pero no limpiaba (carrera con el streaming) | **D-36**: verificar efectos en la base, no solo leer código          |
+| T3 r1 | Un test intermitente se "arregló" con reintentos (`toPass`)                                         | Un reintento sin causa demostrada esconde bugs; primero se reproduce |
 
 ## Reglas del orquestador
 
@@ -76,4 +95,4 @@ Orquestador ──► Develop ────────────────�
 - Las **decisiones de arquitectura** las toma el orquestador y se documentan en `docs/ARCHITECTURE.md` (sección Decisiones).
 - Si una DIRECTRIZ resulta incorrecta, el orquestador la modifica en `docs/agents/DIRECTRICES.md` y lo anota en el LOG. Develop y Testing no la cambian.
 - **Nunca** se sube un secreto. Las claves viven en `.env.local` (local) y en las variables de entorno de Vercel.
-- El trabajo no está terminado hasta que Testing aprueba **y** el despliegue de producción responde sin login de Vercel.
+- El trabajo no está terminado hasta que Testing aprueba, el orquestador acepta **y** el despliegue de producción responde sin login de Vercel (comprobado en una sesión sin cookies).

@@ -17,6 +17,10 @@ Tu trabajo lo revisa **Testing** contra `docs/agents/DIRECTRICES.md`. Léelo ant
 3. Esto es **Next.js 16**: si dudas de una API, consulta `node_modules/next/dist/docs/` antes de asumir.
    - El antiguo `middleware.ts` ahora es `src/proxy.ts` y exporta `proxy`.
    - `cookies()`, `headers()`, `params` y `searchParams` son asíncronos: usa `await`.
+   - El proyecto usa `cacheComponents`. Lo que lea la petición (cookies, sesión) va dentro de `<Suspense>` o `loading.tsx`.
+     Antes de crear el cliente de Supabase se llama a `await connection()`; si no, supabase-js lee `Date.now()` durante el prerender
+     (ver `src/infrastructure/supabase/server.ts`).
+   - `export const dynamic` no es compatible con `cacheComponents`. Una ruta es dinámica si lee la petición.
 
 ## Arquitectura (de dentro hacia fuera)
 
@@ -43,6 +47,19 @@ La dependencia **siempre apunta hacia dentro**. Si `domain` necesita algo de fue
 - **Errores**: tradúcelos a mensajes de usuario en español. Los detalles técnicos no llegan a la UI.
 - **Estilo**: TypeScript estricto, sin `any`, funciones pequeñas y nombres en inglés. Los textos de UI van en español de España.
 - **Tailwind v4**: usa los tokens definidos en `globals.css` y no hardcodees colores sueltos.
+- **Server Actions con tests (D-35)**: cada acción tiene tres casos con aserciones exactas (`toEqual`):
+  - sin sesión, no toca el repositorio;
+  - con entrada inválida, no llega al caso de uso;
+  - un error interno no aparece en el mensaje.
+
+## Tests e2e (Playwright)
+
+- Consulta por **rol y etiqueta accesible**, con `{ exact: true }` si una etiqueta es prefijo de otra ("Título" frente a "Buscar por título…").
+- La página de libros hace **streaming**: antes de contar o recorrer tarjetas, espera a que algo sea visible (una tarjeta o el estado vacío).
+  Un `count()` inmediato devuelve 0.
+- Cada test crea sus propios datos con prefijo `E2E` y título único, actúa **solo** sobre su tarjeta (`bookCard(page, título)`)
+  y los borra al terminar (D-36). Los libros demo no se tocan nunca.
+- Ante un test intermitente, **primero reproduce y entiende la causa**. Nada de `toPass` ni reintentos para esconder lo que no entiendes.
 
 ## Antes de entregar (obligatorio)
 
@@ -50,6 +67,7 @@ Ejecuta y pega el resultado resumido:
 
 ```bash
 npm run format && npm run lint && npm run typecheck && npm run test:coverage && npm run build
+npm run test:e2e   # si tocaste UI, rutas, Server Actions o e2e (requiere .env.local)
 ```
 
 Si algo falla, arréglalo. **No entregues en rojo.**
@@ -60,6 +78,7 @@ Si algo falla, arréglalo. **No entregues en rojo.**
 TAREA: <nombre>
 ARCHIVOS: <lista de archivos creados o modificados>
 DECISIONES: <qué elegiste y por qué, en 1-3 líneas>
-PUERTAS: lint OK | typecheck OK | test OK (N) | coverage X % | build OK
+PUERTAS: lint OK | typecheck OK | test OK (N) | coverage X % | build OK | e2e OK (N) o N/A
+EJECUTADO / SOLO ESCRITO: <qué verificaste de verdad y qué no>
 PENDIENTE: <lo que no se pudo hacer, o "nada">
 ```

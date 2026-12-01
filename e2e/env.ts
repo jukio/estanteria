@@ -15,3 +15,6 @@ export const SKIP_NO_CREDENTIALS =
   "Faltan E2E_EMAIL / E2E_PASSWORD: se omiten los tests que requieren sesión.";
 
 export const canRunAuthenticated = (): boolean => hasSupabaseEnv() && hasCredentials();
+
+export const SKIP_NO_RLS_CREDENTIALS =
+  "Falta E2E_RLS_PASSWORD: sin la contraseña del segundo usuario no se puede probar el aislamiento entre usuarios.";

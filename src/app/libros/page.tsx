@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getLibrary, systemClock } from "@/application";
-import { SEARCH_QUERY_MAX_LENGTH, statusSchema, yearOf, type BookFilter } from "@/domain";
+import { yearOf } from "@/domain";
 import { AddBookForm } from "@/components/add-book-form";
 import { AppHeader } from "@/components/app-header";
 import { BookFilters } from "@/components/book-filters";
@@ -9,17 +9,10 @@ import { BookList } from "@/components/book-list";
 import { StatsStrip } from "@/components/stats-strip";
 import { signOutAction } from "../auth/actions";
 import { addBookAction, changeStatusAction, deleteBookAction, rateBookAction } from "./actions";
+import { parseFilter } from "./filter-params";
 import { getLibraryContext } from "./library-context";
 
 export const metadata: Metadata = { title: "Mi estantería" };
-
-const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
-
-function parseFilter(params: Record<string, string | string[] | undefined>) {
-  const status = statusSchema.safeParse(first(params.estado));
-  const query = (first(params.q) ?? "").trim().slice(0, SEARCH_QUERY_MAX_LENGTH);
-  return { status: status.success ? status.data : ("all" as const), query } satisfies BookFilter;
-}
 
 export default async function LibrosPage({ searchParams }: PageProps<"/libros">) {
   // The proxy already redirects guests; this re-check is the authoritative one (D-23, D-24).

@@ -40,4 +40,17 @@ test.describe("páginas públicas", () => {
     expect(response.status()).toBe(200);
     expect(await response.json()).toEqual({ status: "ok", db: "up" });
   });
+
+  test("las respuestas incluyen las cabeceras de seguridad", async ({ request, baseURL }) => {
+    const headers = (await request.get("/")).headers();
+
+    expect(headers["x-content-type-options"]).toBe("nosniff");
+    expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headers["x-frame-options"]).toBe("DENY");
+    expect(headers["permissions-policy"]).toBe("camera=(), microphone=(), geolocation=()");
+    // HSTS is only sent by production builds; skip the check on a dev server over plain HTTP.
+    if (baseURL?.startsWith("https://") || !process.env.E2E_BASE_URL) {
+      expect(headers["strict-transport-security"]).toContain("max-age=");
+    }
+  });
 });

@@ -81,13 +81,16 @@ Orquestador ──► Develop ────────────────�
 
 ## Lecciones aprendidas (del LOG)
 
-Estas lecciones salen de rondas reales y por eso existen las directrices D-35 y D-36:
+Estas lecciones salen de rondas reales y por eso existen las directrices D-26, D-35, D-36, D-37 y D-45:
 
-| Ronda | Qué pasó                                                                                            | Regla que dejó                                                       |
-| ----- | --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| T2 r1 | El 100 % de cobertura ocultaba que las Server Actions (el código de seguridad) no tenían tests      | **D-35**: la cobertura mide lo que mide, no lo que importa           |
-| T3 r2 | Testing aprobó porque la limpieza de los e2e _existía_, pero no limpiaba (carrera con el streaming) | **D-36**: verificar efectos en la base, no solo leer código          |
-| T3 r1 | Un test intermitente se "arregló" con reintentos (`toPass`)                                         | Un reintento sin causa demostrada esconde bugs; primero se reproduce |
+| Ronda | Qué pasó                                                                                                                                                                | Regla que dejó                                                                                 |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| T2 r1 | El 100 % de cobertura ocultaba que las Server Actions (el código de seguridad) no tenían tests                                                                          | **D-35**: la cobertura mide lo que mide, no lo que importa                                     |
+| T3 r2 | Testing aprobó porque la limpieza de los e2e _existía_, pero no limpiaba (carrera con el streaming)                                                                     | **D-36**: verificar efectos en la base, no solo leer código                                    |
+| T3 r1 | Un test intermitente se "arregló" con reintentos (`toPass`)                                                                                                             | Un reintento sin causa demostrada esconde bugs; primero se reproduce                           |
+| T5    | La cobertura medida en todo `src/` era del 80,9 %, no del 100 %: el umbral solo miraba dominio y aplicación, y faltaban la protección de rutas y el cliente de Supabase | Medir la cobertura en todo el código y excluir solo lo que es composición pura, justificándolo |
+| T5    | La RLS, la garantía de seguridad central, solo se había revisado leyendo SQL                                                                                            | **D-37**: la seguridad se demuestra con un test que falla si falta una política                |
+| T5 r1 | El orquestador rompió la puerta de formato al editar las directrices                                                                                                    | El contrato vale para todos, también para el orquestador                                       |
 
 ## Reglas del orquestador
 

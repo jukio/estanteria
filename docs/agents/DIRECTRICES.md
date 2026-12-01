@@ -28,14 +28,15 @@ Una entrega se aprueba solo si **todas** las directrices obligatorias pasan.
 
 ## 3. Seguridad
 
-| ID   | Directriz                                                                                                                    |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------- |
-| D-20 | Ninguna clave, token ni contraseña en el repositorio. Solo `.env.example` con valores vacíos.                                |
-| D-21 | La `service_role` key **no** se usa en código de la app. Solo la clave pública (anon/publishable).                           |
-| D-22 | Toda tabla tiene Row Level Security activado y políticas que limitan cada fila a su `user_id = auth.uid()`.                  |
-| D-23 | Las rutas privadas están protegidas en servidor (proxy + comprobación en la página), no solo ocultas en el cliente.          |
-| D-24 | El servidor obtiene el usuario con `supabase.auth.getUser()` (verificado), nunca confiando en datos enviados por el cliente. |
-| D-25 | Los mensajes de error mostrados al usuario no filtran detalles internos (SQL, stack traces).                                 |
+| ID   | Directriz                                                                                                                                                                                       |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D-20 | Ninguna clave, token ni contraseña en el repositorio. Solo `.env.example` con valores vacíos.                                                                                                   |
+| D-21 | La `service_role` key **no** se usa en código de la app. Solo la clave pública (anon/publishable).                                                                                              |
+| D-22 | Toda tabla tiene Row Level Security activado y políticas que limitan cada fila a su `user_id = auth.uid()`.                                                                                     |
+| D-23 | Las rutas privadas están protegidas en servidor (proxy + comprobación en la página), no solo ocultas en el cliente.                                                                             |
+| D-24 | El servidor obtiene el usuario con `supabase.auth.getUser()` (verificado), nunca confiando en datos enviados por el cliente.                                                                    |
+| D-25 | Los mensajes de error mostrados al usuario no filtran detalles internos (SQL, stack traces).                                                                                                    |
+| D-26 | Las respuestas incluyen cabeceras de seguridad: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy` y HSTS en producción. Si no hay CSP, se documenta por qué. |
 
 ## 4. Tests
 
@@ -48,16 +49,18 @@ Una entrega se aprueba solo si **todas** las directrices obligatorias pasan.
 | D-34 | Los tests no dependen del orden ni de la hora real (fechas inyectadas o simuladas).                                                                                                  |
 | D-35 | Las Server Actions tienen tests con Supabase simulado: sin usuario no tocan el repositorio, la entrada inválida no llega al caso de uso y los errores internos no llegan al mensaje. |
 | D-36 | Los tests e2e no dejan datos residuales: cada test limpia lo que crea y un teardown global borra cualquier resto con prefijo `E2E`. Se verifica consultando la base tras la suite.   |
+| D-37 | Existe un test de aislamiento RLS con dos usuarios reales (leer, modificar, borrar e insertar en nombre de otro deben fallar) y pasa.                                                |
 
 ## 5. UX y accesibilidad
 
-| ID   | Directriz                                                                                          |
-| ---- | -------------------------------------------------------------------------------------------------- |
-| D-40 | Todo input tiene `<label>` asociado; los errores se anuncian (`aria-live` o `role="alert"`).       |
-| D-41 | La interfaz está en español de España, con tono claro y sin tecnicismos.                           |
-| D-42 | Se ve bien desde 360 px de ancho, sin scroll horizontal.                                           |
-| D-43 | Los botones muestran estado de carga mientras una acción está pendiente y no permiten doble envío. |
-| D-44 | Hay estados vacíos con mensaje útil (por ejemplo, «Aún no tienes libros»).                         |
+| ID   | Directriz                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------------------- |
+| D-40 | Todo input tiene `<label>` asociado; los errores se anuncian (`aria-live` o `role="alert"`).                  |
+| D-41 | La interfaz está en español de España, con tono claro y sin tecnicismos.                                      |
+| D-42 | Se ve bien desde 360 px de ancho, sin scroll horizontal.                                                      |
+| D-43 | Los botones muestran estado de carga mientras una acción está pendiente y no permiten doble envío.            |
+| D-44 | Hay estados vacíos con mensaje útil (por ejemplo, «Aún no tienes libros»).                                    |
+| D-45 | axe (WCAG 2 A/AA) no encuentra violaciones en `/`, `/login`, `/registro` y `/libros`, en modo claro y oscuro. |
 
 ## 6. Código y documentación
 

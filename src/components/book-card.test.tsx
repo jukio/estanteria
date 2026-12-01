@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { makeBook } from "@/test/builders";
@@ -83,6 +83,7 @@ describe("BookCard", () => {
     await userEvent.click(screen.getByRole("button", { name: "Leyendo" }));
     expect(await screen.findByRole("button", { name: "Leído" })).toBeDisabled();
     finish();
-    expect(await screen.findByRole("button", { name: "Leído" })).toBeEnabled();
+    // findByRole resolves at once with the (still disabled) element: wait for the state change itself.
+    await waitFor(() => expect(screen.getByRole("button", { name: "Leído" })).toBeEnabled());
   });
 });

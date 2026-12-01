@@ -1,0 +1,2389 @@
+{
+  "numTotalTestSuites": 80,
+  "numPassedTestSuites": 80,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 189,
+  "numPassedTests": 189,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1796148362838,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["RootError"],
+          "fullName": "RootError shows a generic message (no internals) and retries on click",
+          "status": "passed",
+          "title": "shows a generic message (no internals) and retries on click",
+          "duration": 387.0198070000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366110,
+      "endTime": 1796148366497.0198,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/error.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["home CTAs"],
+          "fullName": "home CTAs offers login and sign-up to guests",
+          "status": "passed",
+          "title": "offers login and sign-up to guests",
+          "duration": 394.5779200000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["home CTAs"],
+          "fullName": "home CTAs shows the guest buttons when there is no session",
+          "status": "passed",
+          "title": "shows the guest buttons when there is no session",
+          "duration": 31.659373000000414,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["home CTAs"],
+          "fullName": "home CTAs links signed-in users to their library",
+          "status": "passed",
+          "title": "links signed-in users to their library",
+          "duration": 11.810725000000275,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366842,
+      "endTime": 1796148367276.8108,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/home-ctas.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["NotFound"],
+          "fullName": "NotFound explains the problem and links back home",
+          "status": "passed",
+          "title": "explains the problem and links back home",
+          "duration": 245.36273000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148365538,
+      "endTime": 1796148365783.3628,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/not-found.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["addBook"],
+          "fullName": "addBook creates a book from valid raw input",
+          "status": "passed",
+          "title": "creates a book from valid raw input",
+          "duration": 25.072660999999698,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBook"],
+          "fullName": "addBook returns field errors for invalid input without persisting",
+          "status": "passed",
+          "title": "returns field errors for invalid input without persisting",
+          "duration": 14.115957999999864,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBook"],
+          "fullName": "addBook rejects input that is not an object",
+          "status": "passed",
+          "title": "rejects input that is not an object",
+          "duration": 2.3312120000000505,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBook"],
+          "fullName": "addBook hides repository failures",
+          "status": "passed",
+          "title": "hides repository failures",
+          "duration": 1.711182000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeBookStatus"],
+          "fullName": "changeBookStatus applies the domain rule using the injected clock",
+          "status": "passed",
+          "title": "applies the domain rule using the injected clock",
+          "duration": 1.817214000000149,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeBookStatus"],
+          "fullName": "changeBookStatus clears finishedAt and rating when a book leaves read, and persists it",
+          "status": "passed",
+          "title": "clears finishedAt and rating when a book leaves read, and persists it",
+          "duration": 1.242565999999897,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeBookStatus"],
+          "fullName": "changeBookStatus reports an unknown book as not found",
+          "status": "passed",
+          "title": "reports an unknown book as not found",
+          "duration": 45.022339999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeBookStatus"],
+          "fullName": "changeBookStatus hides repository failures",
+          "status": "passed",
+          "title": "hides repository failures",
+          "duration": 1.316164999999728,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rates a read book",
+          "status": "passed",
+          "title": "rates a read book",
+          "duration": 3.6182730000000447,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook turns domain violations into domain errors with a Spanish message",
+          "status": "passed",
+          "title": "turns domain violations into domain errors with a Spanish message",
+          "duration": 6.474130000000059,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 0",
+          "status": "passed",
+          "title": "rejects the invalid rating 0",
+          "duration": 2.301386000000093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 2.5",
+          "status": "passed",
+          "title": "rejects the invalid rating 2.5",
+          "duration": 1.1513599999998405,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 9",
+          "status": "passed",
+          "title": "rejects the invalid rating 9",
+          "duration": 22.435417000000143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook reports an unknown book as not found",
+          "status": "passed",
+          "title": "reports an unknown book as not found",
+          "duration": 0.5690369999997529,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBook"],
+          "fullName": "deleteBook removes the book",
+          "status": "passed",
+          "title": "removes the book",
+          "duration": 1.519612000000052,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBook"],
+          "fullName": "deleteBook reports an unknown book as not found",
+          "status": "passed",
+          "title": "reports an unknown book as not found",
+          "duration": 0.5889549999997143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBook"],
+          "fullName": "deleteBook hides repository failures",
+          "status": "passed",
+          "title": "hides repository failures",
+          "duration": 7.622492999999849,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary"],
+          "fullName": "getLibrary returns filtered books newest first with stats computed over all books",
+          "status": "passed",
+          "title": "returns filtered books newest first with stats computed over all books",
+          "duration": 86.22871999999961,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary"],
+          "fullName": "getLibrary hides repository errors",
+          "status": "passed",
+          "title": "hides repository errors",
+          "duration": 1.1162590000003547,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary ordering, filtering and stats"],
+          "fullName": "getLibrary ordering, filtering and stats returns books newest first",
+          "status": "passed",
+          "title": "returns books newest first",
+          "duration": 6.291756999999961,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary ordering, filtering and stats"],
+          "fullName": "getLibrary ordering, filtering and stats applies the filter by status and by text",
+          "status": "passed",
+          "title": "applies the filter by status and by text",
+          "duration": 1.4735030000001643,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary ordering, filtering and stats"],
+          "fullName": "getLibrary ordering, filtering and stats computes stats with the injected clock over all books",
+          "status": "passed",
+          "title": "computes stats with the injected clock over all books",
+          "duration": 5.700436999999965,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibrary ordering, filtering and stats"],
+          "fullName": "getLibrary ordering, filtering and stats hides repository failures behind a generic message",
+          "status": "passed",
+          "title": "hides repository failures behind a generic message",
+          "duration": 0.649789999999939,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366119,
+      "endTime": 1796148366361.65,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/application/book-use-cases.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["InMemoryBookRepository"],
+          "fullName": "InMemoryBookRepository creates pending books stamped by the clock",
+          "status": "passed",
+          "title": "creates pending books stamped by the clock",
+          "duration": 9.03547000000026,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["InMemoryBookRepository"],
+          "fullName": "InMemoryBookRepository lists the seeded books",
+          "status": "passed",
+          "title": "lists the seeded books",
+          "duration": 0.9006130000002486,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["InMemoryBookRepository"],
+          "fullName": "InMemoryBookRepository returns null when a book does not exist",
+          "status": "passed",
+          "title": "returns null when a book does not exist",
+          "duration": 0.48863200000005236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["InMemoryBookRepository"],
+          "fullName": "InMemoryBookRepository updates an existing book and rejects an unknown one",
+          "status": "passed",
+          "title": "updates an existing book and rejects an unknown one",
+          "duration": 2.848367000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["InMemoryBookRepository"],
+          "fullName": "InMemoryBookRepository removes books and ignores unknown ids",
+          "status": "passed",
+          "title": "removes books and ignores unknown ids",
+          "duration": 0.6757849999999053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["clocks"],
+          "fullName": "clocks fixedClock always returns the given date",
+          "status": "passed",
+          "title": "fixedClock always returns the given date",
+          "duration": 0.8369660000003023,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["clocks"],
+          "fullName": "clocks systemClock follows the (faked) system time",
+          "status": "passed",
+          "title": "systemClock follows the (faked) system time",
+          "duration": 2.663144999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369773,
+      "endTime": 1796148369790.663,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/application/in-memory-book-repository.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["AddBookForm"],
+          "fullName": "AddBookForm shows the field errors returned by the action and keeps what was typed",
+          "status": "passed",
+          "title": "shows the field errors returned by the action and keeps what was typed",
+          "duration": 731.195487,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AddBookForm"],
+          "fullName": "AddBookForm disables the button and shows progress while the action is pending",
+          "status": "passed",
+          "title": "disables the button and shows progress while the action is pending",
+          "duration": 382.4676489999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AddBookForm"],
+          "fullName": "AddBookForm marks notes as optional and clears the form after a successful submit",
+          "status": "passed",
+          "title": "marks notes as optional and clears the form after a successful submit",
+          "duration": 326.49120200000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AddBookForm"],
+          "fullName": "AddBookForm goes from an error to a successful submit and ends up empty",
+          "status": "passed",
+          "title": "goes from an error to a successful submit and ends up empty",
+          "duration": 265.1528820000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366004,
+      "endTime": 1796148367709.1528,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/add-book-form.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["AppHeader"],
+          "fullName": "AppHeader shows the user and signs out",
+          "status": "passed",
+          "title": "shows the user and signs out",
+          "duration": 448.9902450000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366517,
+      "endTime": 1796148366965.9902,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/app-header.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["AuthForm"],
+          "fullName": "AuthForm shows an announced error and keeps the email after a failed login",
+          "status": "passed",
+          "title": "shows an announced error and keeps the email after a failed login",
+          "duration": 823.668357,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AuthForm"],
+          "fullName": "AuthForm shows field errors on signup and the password rule hint",
+          "status": "passed",
+          "title": "shows field errors on signup and the password rule hint",
+          "duration": 68.99222800000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AuthForm"],
+          "fullName": "AuthForm shows the confirmation notice as a status, not an error",
+          "status": "passed",
+          "title": "shows the confirmation notice as a status, not an error",
+          "duration": 75.19629600000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["AuthForm"],
+          "fullName": "AuthForm links to the other auth page",
+          "status": "passed",
+          "title": "links to the other auth page",
+          "duration": 26.51681599999938,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366011,
+      "endTime": 1796148367005.5168,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/auth-form.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard only offers rating and the finish date for read books",
+          "status": "passed",
+          "title": "only offers rating and the finish date for read books",
+          "duration": 514.574505,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard changes the status through the action",
+          "status": "passed",
+          "title": "changes the status through the action",
+          "duration": 187.2946240000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard rates the book through the action",
+          "status": "passed",
+          "title": "rates the book through the action",
+          "duration": 108.58161100000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard asks for confirmation inline before deleting, and can be cancelled",
+          "status": "passed",
+          "title": "asks for confirmation inline before deleting, and can be cancelled",
+          "duration": 196.37554100000034,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard announces a failed action",
+          "status": "passed",
+          "title": "announces a failed action",
+          "duration": 83.52194200000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookCard"],
+          "fullName": "BookCard disables the controls while an action is pending",
+          "status": "passed",
+          "title": "disables the controls while an action is pending",
+          "duration": 119.4993629999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366188,
+      "endTime": 1796148367398.4993,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/book-card.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BookFilters"],
+          "fullName": "BookFilters marks the active status tab and links keep the search query",
+          "status": "passed",
+          "title": "marks the active status tab and links keep the search query",
+          "duration": 198.38601800000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookFilters"],
+          "fullName": "BookFilters prefills the search box and carries the status in a hidden field",
+          "status": "passed",
+          "title": "prefills the search box and carries the status in a hidden field",
+          "duration": 53.49713600000041,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookFilters"],
+          "fullName": "BookFilters omits the status field and uses clean URLs for the default filter",
+          "status": "passed",
+          "title": "omits the status field and uses clean URLs for the default filter",
+          "duration": 62.73471699999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366017,
+      "endTime": 1796148366331.7346,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/book-filters.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["BookList"],
+          "fullName": "BookList invites the user to add their first book",
+          "status": "passed",
+          "title": "invites the user to add their first book",
+          "duration": 117.24102799999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookList"],
+          "fullName": "BookList explains when a filter has no results and offers to clear it",
+          "status": "passed",
+          "title": "explains when a filter has no results and offers to clear it",
+          "duration": 243.96628800000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["BookList"],
+          "fullName": "BookList renders one card per book",
+          "status": "passed",
+          "title": "renders one card per book",
+          "duration": 76.10784199999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366329,
+      "endTime": 1796148366767.108,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/book-list.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["DeleteBookButton"],
+          "fullName": "DeleteBookButton moves focus to the safe option when asking and back to Eliminar when cancelling",
+          "status": "passed",
+          "title": "moves focus to the safe option when asking and back to Eliminar when cancelling",
+          "duration": 310.16345100000035,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["DeleteBookButton"],
+          "fullName": "DeleteBookButton only calls onConfirm after the explicit confirmation",
+          "status": "passed",
+          "title": "only calls onConfirm after the explicit confirmation",
+          "duration": 157.00693499999988,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148365722,
+      "endTime": 1796148366189.0068,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/delete-book-button.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["RatingControl"],
+          "fullName": "RatingControl reports the chosen rating",
+          "status": "passed",
+          "title": "reports the chosen rating",
+          "duration": 325.05983000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["RatingControl"],
+          "fullName": "RatingControl shows the current rating as pressed",
+          "status": "passed",
+          "title": "shows the current rating as pressed",
+          "duration": 71.72976700000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["RatingControl"],
+          "fullName": "RatingControl cannot be used while disabled",
+          "status": "passed",
+          "title": "cannot be used while disabled",
+          "duration": 54.63688199999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148365957,
+      "endTime": 1796148366408.637,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/rating-control.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["StatsStrip"],
+          "fullName": "StatsStrip shows a dash when there are no ratings",
+          "status": "passed",
+          "title": "shows a dash when there are no ratings",
+          "duration": 330.15532500000063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["StatsStrip"],
+          "fullName": "StatsStrip shows totals and the average rating",
+          "status": "passed",
+          "title": "shows totals and the average rating",
+          "duration": 72.69230300000072,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148367056,
+      "endTime": 1796148367458.6924,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/components/stats-strip.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["loginSchema"],
+          "fullName": "loginSchema accepts valid credentials and trims the email",
+          "status": "passed",
+          "title": "accepts valid credentials and trims the email",
+          "duration": 7.253682000000026,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["loginSchema"],
+          "fullName": "loginSchema rejects an empty email and a missing password with Spanish messages",
+          "status": "passed",
+          "title": "rejects an empty email and a missing password with Spanish messages",
+          "duration": 2.0284959999999046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["loginSchema"],
+          "fullName": "loginSchema rejects a malformed email",
+          "status": "passed",
+          "title": "rejects a malformed email",
+          "duration": 0.6309049999999843,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signupSchema"],
+          "fullName": "signupSchema accepts a password of exactly 8 characters",
+          "status": "passed",
+          "title": "accepts a password of exactly 8 characters",
+          "duration": 1.111840999999913,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signupSchema"],
+          "fullName": "signupSchema rejects a password shorter than 8 characters",
+          "status": "passed",
+          "title": "rejects a password shorter than 8 characters",
+          "duration": 2.2375309999997626,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signupSchema"],
+          "fullName": "signupSchema rejects an absurdly long password",
+          "status": "passed",
+          "title": "rejects an absurdly long password",
+          "duration": 1.1363389999996798,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369559,
+      "endTime": 1796148369577.1362,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/domain/auth-schemas.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks returns everything without criteria",
+          "status": "passed",
+          "title": "returns everything without criteria",
+          "duration": 8.264203999999609,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks filters by status",
+          "status": "passed",
+          "title": "filters by status",
+          "duration": 0.7597510000000511,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks matches title or author ignoring case",
+          "status": "passed",
+          "title": "matches title or author ignoring case",
+          "duration": 0.6606340000003001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks ignores accents in both directions",
+          "status": "passed",
+          "title": "ignores accents in both directions",
+          "duration": 0.5941320000001724,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks does not match a query spanning title and author",
+          "status": "passed",
+          "title": "does not match a query spanning title and author",
+          "duration": 0.48611399999981586,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["filterBooks"],
+          "fullName": "filterBooks combines status and query",
+          "status": "passed",
+          "title": "combines status and query",
+          "duration": 0.3080119999999624,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369512,
+      "endTime": 1796148369523.486,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/domain/book-filter.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema trims title and author and keeps valid notes",
+          "status": "passed",
+          "title": "trims title and author and keeps valid notes",
+          "duration": 4.603812000000289,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema turns notes undefined into null",
+          "status": "passed",
+          "title": "turns notes undefined into null",
+          "duration": 0.5114239999998063,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema turns notes null into null",
+          "status": "passed",
+          "title": "turns notes null into null",
+          "duration": 0.47811400000000503,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema turns notes \"\" into null",
+          "status": "passed",
+          "title": "turns notes \"\" into null",
+          "duration": 0.6429200000002311,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema turns notes \"   \" into null",
+          "status": "passed",
+          "title": "turns notes \"   \" into null",
+          "duration": 0.318105999999716,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema accepts the length limits",
+          "status": "passed",
+          "title": "accepts the length limits",
+          "duration": 0.3886670000001686,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid title",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid title",
+          "duration": 0.8809019999998782,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid title",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid title",
+          "duration": 0.5202919999996993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid title",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid title",
+          "duration": 0.5141060000000834,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid author",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid author",
+          "duration": 0.37774899999976697,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid author",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid author",
+          "duration": 0.2506919999996171,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["newBookSchema"],
+          "fullName": "newBookSchema reports a Spanish error for invalid notes",
+          "status": "passed",
+          "title": "reports a Spanish error for invalid notes",
+          "duration": 0.6023909999998978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["bookIdSchema"],
+          "fullName": "bookIdSchema accepts a uuid and rejects anything else",
+          "status": "passed",
+          "title": "accepts a uuid and rejects anything else",
+          "duration": 0.46727099999998245,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["statusSchema"],
+          "fullName": "statusSchema accepts known statuses and rejects unknown ones",
+          "status": "passed",
+          "title": "accepts known statuses and rejects unknown ones",
+          "duration": 0.29265299999997296,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema accepts 1",
+          "status": "passed",
+          "title": "accepts 1",
+          "duration": 0.36133799999970506,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema accepts 3",
+          "status": "passed",
+          "title": "accepts 3",
+          "duration": 0.06815199999982724,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema accepts 5",
+          "status": "passed",
+          "title": "accepts 5",
+          "duration": 0.03437399999984336,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema rejects 0",
+          "status": "passed",
+          "title": "rejects 0",
+          "duration": 0.08791599999995015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema rejects 6",
+          "status": "passed",
+          "title": "rejects 6",
+          "duration": 0.04580400000031659,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema rejects 2.5",
+          "status": "passed",
+          "title": "rejects 2.5",
+          "duration": 0.07180900000003021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["ratingSchema"],
+          "fullName": "ratingSchema rejects \"3\"",
+          "status": "passed",
+          "title": "rejects \"3\"",
+          "duration": 0.050675999999839405,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369926,
+      "endTime": 1796148369938.3613,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/domain/book-schemas.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["computeStats"],
+          "fullName": "computeStats returns zeros and no average for an empty library",
+          "status": "passed",
+          "title": "returns zeros and no average for an empty library",
+          "duration": 4.91945399999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["computeStats"],
+          "fullName": "computeStats counts books by status",
+          "status": "passed",
+          "title": "counts books by status",
+          "duration": 11.361997999999858,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["computeStats"],
+          "fullName": "computeStats averages only rated books, rounded to one decimal",
+          "status": "passed",
+          "title": "averages only rated books, rounded to one decimal",
+          "duration": 1.1654269999999087,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["computeStats"],
+          "fullName": "computeStats counts only books finished in the current year",
+          "status": "passed",
+          "title": "counts only books finished in the current year",
+          "duration": 35.058152000000064,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["computeStats"],
+          "fullName": "computeStats uses the Europe/Madrid calendar year at year boundaries",
+          "status": "passed",
+          "title": "uses the Europe/Madrid calendar year at year boundaries",
+          "duration": 1.02417400000013,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369004,
+      "endTime": 1796148369057.0242,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/domain/book-stats.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["changeStatus"],
+          "fullName": "changeStatus sets finishedAt when a book becomes read",
+          "status": "passed",
+          "title": "sets finishedAt when a book becomes read",
+          "duration": 19.33452299999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatus"],
+          "fullName": "changeStatus clears finishedAt and rating when a book leaves read",
+          "status": "passed",
+          "title": "clears finishedAt and rating when a book leaves read",
+          "duration": 1.049268000000211,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatus"],
+          "fullName": "changeStatus only changes the status between pending and reading",
+          "status": "passed",
+          "title": "only changes the status between pending and reading",
+          "duration": 0.7977940000000672,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatus"],
+          "fullName": "changeStatus returns the same book when the status does not change",
+          "status": "passed",
+          "title": "returns the same book when the status does not change",
+          "duration": 1.6850250000002234,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatus"],
+          "fullName": "changeStatus does not mutate the original book",
+          "status": "passed",
+          "title": "does not mutate the original book",
+          "duration": 0.7566579999997884,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rates a read book",
+          "status": "passed",
+          "title": "rates a read book",
+          "duration": 1.8465409999998883,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects rating a pending book",
+          "status": "passed",
+          "title": "rejects rating a pending book",
+          "duration": 1.6562020000001212,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects rating a reading book",
+          "status": "passed",
+          "title": "rejects rating a reading book",
+          "duration": 0.5527019999999538,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 0",
+          "status": "passed",
+          "title": "rejects the invalid rating 0",
+          "duration": 14.237820000000283,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 6",
+          "status": "passed",
+          "title": "rejects the invalid rating 6",
+          "duration": 1.3784339999997428,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating 2.5",
+          "status": "passed",
+          "title": "rejects the invalid rating 2.5",
+          "duration": 0.5534410000000207,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook rejects the invalid rating NaN",
+          "status": "passed",
+          "title": "rejects the invalid rating NaN",
+          "duration": 0.96020099999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBook"],
+          "fullName": "rateBook accepts the range limits",
+          "status": "passed",
+          "title": "accepts the range limits",
+          "duration": 0.38573700000006284,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["sortBooks"],
+          "fullName": "sortBooks orders books newest first",
+          "status": "passed",
+          "title": "orders books newest first",
+          "duration": 0.5346199999999044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["sortBooks"],
+          "fullName": "sortBooks does not mutate the input and handles an empty list",
+          "status": "passed",
+          "title": "does not mutate the input and handles an empty list",
+          "duration": 0.2576170000002094,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148366518,
+      "endTime": 1796148366578.2576,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/domain/book.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["getSupabaseEnv"],
+          "fullName": "getSupabaseEnv returns the validated settings",
+          "status": "passed",
+          "title": "returns the validated settings",
+          "duration": 7.764570000000276,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getSupabaseEnv"],
+          "fullName": "getSupabaseEnv explains what is missing",
+          "status": "passed",
+          "title": "explains what is missing",
+          "duration": 3.859479999999621,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369851,
+      "endTime": 1796148369862.8594,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/env.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["signInAction"],
+          "fullName": "signInAction redirects to /libros on success",
+          "status": "passed",
+          "title": "redirects to /libros on success",
+          "duration": 11.829408999999941,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signInAction"],
+          "fullName": "signInAction maps bad credentials to a friendly Spanish message and keeps the email",
+          "status": "passed",
+          "title": "maps bad credentials to a friendly Spanish message and keeps the email",
+          "duration": 3.407126000000062,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signInAction"],
+          "fullName": "signInAction never shows raw Supabase errors",
+          "status": "passed",
+          "title": "never shows raw Supabase errors",
+          "duration": 2.0993279999997867,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signInAction"],
+          "fullName": "signInAction validates before calling Supabase",
+          "status": "passed",
+          "title": "validates before calling Supabase",
+          "duration": 1.9839079999997011,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signUpAction"],
+          "fullName": "signUpAction rejects short passwords before calling Supabase",
+          "status": "passed",
+          "title": "rejects short passwords before calling Supabase",
+          "duration": 1.6185230000000956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signUpAction"],
+          "fullName": "signUpAction asks to confirm the email when Supabase returns no session",
+          "status": "passed",
+          "title": "asks to confirm the email when Supabase returns no session",
+          "duration": 4.862547000000177,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signUpAction"],
+          "fullName": "signUpAction signs in directly when a session comes back",
+          "status": "passed",
+          "title": "signs in directly when a session comes back",
+          "duration": 1.0939640000001418,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signUpAction"],
+          "fullName": "signUpAction hides Supabase errors",
+          "status": "passed",
+          "title": "hides Supabase errors",
+          "duration": 0.7958300000000236,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["signOutAction"],
+          "fullName": "signOutAction signs out and goes to /login",
+          "status": "passed",
+          "title": "signs out and goes to /login",
+          "duration": 3.3795789999999215,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369191,
+      "endTime": 1796148369222.3796,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/auth/actions.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["addBookAction"],
+          "fullName": "addBookAction creates the book, revalidates and returns ok",
+          "status": "passed",
+          "title": "creates the book, revalidates and returns ok",
+          "duration": 56.41300300000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBookAction"],
+          "fullName": "addBookAction returns field errors and the typed values without reaching the use case",
+          "status": "passed",
+          "title": "returns field errors and the typed values without reaching the use case",
+          "duration": 18.602433999999448,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBookAction"],
+          "fullName": "addBookAction reports an expired session",
+          "status": "passed",
+          "title": "reports an expired session",
+          "duration": 0.9668979999996736,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["addBookAction"],
+          "fullName": "addBookAction does not leak internal errors",
+          "status": "passed",
+          "title": "does not leak internal errors",
+          "duration": 2.485498999999436,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction changes the status and revalidates",
+          "status": "passed",
+          "title": "changes the status and revalidates",
+          "duration": 2.9095610000003944,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction rejects an invalid id before the use case",
+          "status": "passed",
+          "title": "rejects an invalid id before the use case",
+          "duration": 9.647194999999556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction rejects an invalid status before the use case",
+          "status": "passed",
+          "title": "rejects an invalid status before the use case",
+          "duration": 2.391947000000073,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction reports an expired session",
+          "status": "passed",
+          "title": "reports an expired session",
+          "duration": 0.5731070000001637,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction hides internal errors from findById",
+          "status": "passed",
+          "title": "hides internal errors from findById",
+          "duration": 1.4370130000006611,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["changeStatusAction"],
+          "fullName": "changeStatusAction hides internal errors from update",
+          "status": "passed",
+          "title": "hides internal errors from update",
+          "duration": 1.0035299999999552,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rates a read book",
+          "status": "passed",
+          "title": "rates a read book",
+          "duration": 1.6401439999999639,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects the rating 0 before the use case",
+          "status": "passed",
+          "title": "rejects the rating 0 before the use case",
+          "duration": 0.9422479999993811,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects the rating 6 before the use case",
+          "status": "passed",
+          "title": "rejects the rating 6 before the use case",
+          "duration": 1.6188809999994191,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects the rating 2.5 before the use case",
+          "status": "passed",
+          "title": "rejects the rating 2.5 before the use case",
+          "duration": 2.0755079999998998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects the rating 5 before the use case",
+          "status": "passed",
+          "title": "rejects the rating 5 before the use case",
+          "duration": 0.8096040000000357,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects the rating null before the use case",
+          "status": "passed",
+          "title": "rejects the rating null before the use case",
+          "duration": 0.5862740000002304,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction rejects an invalid id before the use case",
+          "status": "passed",
+          "title": "rejects an invalid id before the use case",
+          "duration": 0.8384320000004664,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction returns the domain message when the book is not read yet",
+          "status": "passed",
+          "title": "returns the domain message when the book is not read yet",
+          "duration": 0.6654419999995298,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction reports an expired session",
+          "status": "passed",
+          "title": "reports an expired session",
+          "duration": 0.3185730000004696,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction hides internal errors from findById",
+          "status": "passed",
+          "title": "hides internal errors from findById",
+          "duration": 0.8064450000001671,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["rateBookAction"],
+          "fullName": "rateBookAction hides internal errors from update",
+          "status": "passed",
+          "title": "hides internal errors from update",
+          "duration": 0.8543540000000576,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction deletes and revalidates",
+          "status": "passed",
+          "title": "deletes and revalidates",
+          "duration": 1.6585699999995995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction rejects an invalid id before the use case",
+          "status": "passed",
+          "title": "rejects an invalid id before the use case",
+          "duration": 3.7242269999997006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction reports an expired session",
+          "status": "passed",
+          "title": "reports an expired session",
+          "duration": 0.6412380000001576,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction says when the book does not exist",
+          "status": "passed",
+          "title": "says when the book does not exist",
+          "duration": 0.8142049999996743,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction hides internal errors from findById",
+          "status": "passed",
+          "title": "hides internal errors from findById",
+          "duration": 2.7092090000005555,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["deleteBookAction"],
+          "fullName": "deleteBookAction hides internal errors from remove",
+          "status": "passed",
+          "title": "hides internal errors from remove",
+          "duration": 0.9528529999997772,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148367055,
+      "endTime": 1796148367174.953,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/libros/actions.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["getLibraryContext"],
+          "fullName": "getLibraryContext returns null without a verified user",
+          "status": "passed",
+          "title": "returns null without a verified user",
+          "duration": 4.653012000000217,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getLibraryContext"],
+          "fullName": "getLibraryContext returns the verified user and a Supabase-backed repository",
+          "status": "passed",
+          "title": "returns the verified user and a Supabase-backed repository",
+          "duration": 6.187636999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369565,
+      "endTime": 1796148369577.1877,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/libros/library-context.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["toBook"],
+          "fullName": "toBook maps snake_case rows with ISO strings to a domain Book",
+          "status": "passed",
+          "title": "maps snake_case rows with ISO strings to a domain Book",
+          "duration": 13.116710999999668,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toBook"],
+          "fullName": "toBook keeps a null finished_at as null",
+          "status": "passed",
+          "title": "keeps a null finished_at as null",
+          "duration": 0.83391599999959,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toBook"],
+          "fullName": "toBook rejects an unknown status",
+          "status": "passed",
+          "title": "rejects an unknown status",
+          "duration": 1.959585000000061,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toBook"],
+          "fullName": "toBook rejects a malformed date",
+          "status": "passed",
+          "title": "rejects a malformed date",
+          "duration": 1.2562630000002173,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toBook"],
+          "fullName": "toBook rejects a non-object",
+          "status": "passed",
+          "title": "rejects a non-object",
+          "duration": 0.7869080000000395,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toRowUpdate"],
+          "fullName": "toRowUpdate serialises dates as ISO strings and never includes identity columns",
+          "status": "passed",
+          "title": "serialises dates as ISO strings and never includes identity columns",
+          "duration": 1.8022470000000794,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["toRowUpdate"],
+          "fullName": "toRowUpdate writes null when there is no finish date",
+          "status": "passed",
+          "title": "writes null when there is no finish date",
+          "duration": 0.2915579999998954,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369466,
+      "endTime": 1796148369487.2915,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/book-mapper.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["getCurrentUser"],
+          "fullName": "getCurrentUser returns the verified user",
+          "status": "passed",
+          "title": "returns the verified user",
+          "duration": 6.3545060000001286,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getCurrentUser"],
+          "fullName": "getCurrentUser returns null without a session",
+          "status": "passed",
+          "title": "returns null without a session",
+          "duration": 2.5609119999999166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369525,
+      "endTime": 1796148369533.5608,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/current-user.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["checkDatabase"],
+          "fullName": "checkDatabase queries books with a head count and reports ok",
+          "status": "passed",
+          "title": "queries books with a head count and reports ok",
+          "duration": 32.19087099999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["checkDatabase"],
+          "fullName": "checkDatabase reports degraded without leaking the database error",
+          "status": "passed",
+          "title": "reports degraded without leaking the database error",
+          "duration": 1.7480319999999665,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["checkDatabase"],
+          "fullName": "checkDatabase reports degraded when the request itself throws",
+          "status": "passed",
+          "title": "reports degraded when the request itself throws",
+          "duration": 0.894881999999825,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369229,
+      "endTime": 1796148369264.8948,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/health.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["updateSession"],
+          "fullName": "updateSession redirects a visitor without a verified user away from /libros",
+          "status": "passed",
+          "title": "redirects a visitor without a verified user away from /libros",
+          "duration": 12.681002000000262,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["updateSession"],
+          "fullName": "updateSession redirects a signed-in user away from /login",
+          "status": "passed",
+          "title": "redirects a signed-in user away from /login",
+          "duration": 1.6433459999998377,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["updateSession"],
+          "fullName": "updateSession lets the request through when no rule applies",
+          "status": "passed",
+          "title": "lets the request through when no rule applies",
+          "duration": 1.322809000000234,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["updateSession"],
+          "fullName": "updateSession verifies the user with the Auth server and exposes the request cookies to supabase",
+          "status": "passed",
+          "title": "verifies the user with the Auth server and exposes the request cookies to supabase",
+          "duration": 2.2177780000001803,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["updateSession"],
+          "fullName": "updateSession keeps refreshed session cookies and cache headers on the redirect",
+          "status": "passed",
+          "title": "keeps refreshed session cookies and cache headers on the redirect",
+          "duration": 3.4811279999998987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148368785,
+      "endTime": 1796148368806.4812,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/proxy-session.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["getAuthRedirect"],
+          "fullName": "getAuthRedirect sends guests away from /libros",
+          "status": "passed",
+          "title": "sends guests away from /libros",
+          "duration": 2.240694000000076,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getAuthRedirect"],
+          "fullName": "getAuthRedirect sends guests away from /libros/anything",
+          "status": "passed",
+          "title": "sends guests away from /libros/anything",
+          "duration": 0.5990609999998924,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getAuthRedirect"],
+          "fullName": "getAuthRedirect sends signed-in users away from /login",
+          "status": "passed",
+          "title": "sends signed-in users away from /login",
+          "duration": 0.2843729999999596,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getAuthRedirect"],
+          "fullName": "getAuthRedirect sends signed-in users away from /registro",
+          "status": "passed",
+          "title": "sends signed-in users away from /registro",
+          "duration": 0.24252999999998792,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["getAuthRedirect"],
+          "fullName": "getAuthRedirect lets everyone else through",
+          "status": "passed",
+          "title": "lets everyone else through",
+          "duration": 0.3695540000001074,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148370394,
+      "endTime": 1796148370397.3696,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/proxy.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["createSupabaseServerClient"],
+          "fullName": "createSupabaseServerClient opts into request-time rendering and reads the request cookies",
+          "status": "passed",
+          "title": "opts into request-time rendering and reads the request cookies",
+          "duration": 3.629797999999937,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["createSupabaseServerClient"],
+          "fullName": "createSupabaseServerClient writes cookies through the store",
+          "status": "passed",
+          "title": "writes cookies through the store",
+          "duration": 1.1777130000000398,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["createSupabaseServerClient"],
+          "fullName": "createSupabaseServerClient ignores the error when cookies cannot be written (Server Components)",
+          "status": "passed",
+          "title": "ignores the error when cookies cannot be written (Server Components)",
+          "duration": 1.6739110000003166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369986,
+      "endTime": 1796148369992.6738,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/server.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository lists books newest first and maps rows to domain books",
+          "status": "passed",
+          "title": "lists books newest first and maps rows to domain books",
+          "duration": 9.210438000000067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository finds a book by id, or null when it does not exist",
+          "status": "passed",
+          "title": "finds a book by id, or null when it does not exist",
+          "duration": 7.207695999999942,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository inserts only the user-provided fields",
+          "status": "passed",
+          "title": "inserts only the user-provided fields",
+          "duration": 0.7765529999996943,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository updates by id",
+          "status": "passed",
+          "title": "updates by id",
+          "duration": 0.9524519999999939,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository deletes by id",
+          "status": "passed",
+          "title": "deletes by id",
+          "duration": 0.7189730000000054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["SupabaseBookRepository"],
+          "fullName": "SupabaseBookRepository throws on Supabase errors so the use cases can hide them",
+          "status": "passed",
+          "title": "throws on Supabase errors so the use cases can hide them",
+          "duration": 2.9850830000000315,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369231,
+      "endTime": 1796148369252.985,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/infrastructure/supabase/supabase-book-repository.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["GET /api/health"],
+          "fullName": "GET /api/health returns the database report, uncached",
+          "status": "passed",
+          "title": "returns the database report, uncached",
+          "duration": 12.505658999999923,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["GET /api/health"],
+          "fullName": "GET /api/health answers 503 without internal details when anything throws",
+          "status": "passed",
+          "title": "answers 503 without internal details when anything throws",
+          "duration": 3.2440999999998894,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1796148369698,
+      "endTime": 1796148369714.2441,
+      "status": "passed",
+      "message": "",
+      "name": "/home/julio/projects/estanteria/src/app/api/health/route.test.ts"
+    }
+  ]
+}

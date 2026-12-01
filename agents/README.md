@@ -21,10 +21,12 @@ Los archivos viven donde cada herramienta los espera. Esta carpeta solo los reú
 
 ## Resumen del bucle real
 
-4 tareas (T1 a T4; T3 y T4 se revisaron juntas) y 9 rondas de revisión. Testing rechazó 4 entregas, y el orquestador anuló 1 aprobado tras revisar la app en el navegador.
+5 tareas (T1 a T5; T3 y T4 se revisaron juntas) y 11 rondas de revisión. Testing rechazó 5 entregas (una por un fallo del propio orquestador), y el orquestador anuló 1 aprobado tras revisar la app en el navegador.
 De esos fallos salieron dos directrices nuevas:
 
 - **D-35**: tests de Server Actions.
 - **D-36**: los e2e no dejan datos residuales.
+
+Y de la auditoría de T5 salieron otras tres: **D-26** (cabeceras de seguridad), **D-37** (test de aislamiento RLS) y **D-45** (axe sin violaciones).
 
 El detalle está en el [LOG](../docs/agents/LOG.md).

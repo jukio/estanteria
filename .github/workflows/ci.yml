@@ -15,7 +15,7 @@ jobs:
     name: Calidad (format, lint, typecheck, tests, build)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -51,7 +51,7 @@ jobs:
             echo "available=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Secretos de E2E no disponibles: se omite el job."
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.secrets.outputs.available == 'true'
       - uses: actions/setup-node@v4
         if: steps.secrets.outputs.available == 'true'

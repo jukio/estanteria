@@ -1,3 +1,6 @@
+# Dependabot propone automáticamente las actualizaciones menores y de parche (agrupadas).
+# Las versiones mayores (breaking changes) se evalúan a mano: requieren leer el changelog,
+# adaptar el código y pasar todo el bucle Develop -> Testing antes de entrar.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -8,7 +11,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

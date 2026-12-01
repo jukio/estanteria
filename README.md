@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Estantería
 
-## Getting Started
+Registro personal de lecturas. Cada usuario inicia sesión, añade libros (título, autor, notas), los mueve entre
+**Pendiente → Leyendo → Leído**, valora del 1 al 5 los que ha terminado, filtra y busca, y ve sus estadísticas
+(totales, valoración media y leídos este año). Cada usuario solo ve sus libros: lo garantiza Row Level Security en la base de datos.
 
-First, run the development server:
+- Producción: <<URL_PRODUCCION>>
+- Usuario de prueba: <<USUARIO_PRUEBA>>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Stack
+
+Next.js 16 (App Router, Server Actions, `src/proxy.ts`, Cache Components) · React 19 · TypeScript estricto · Tailwind v4 ·
+Supabase (Postgres + Auth + RLS) · Zod · Vitest + Testing Library · Playwright · Vercel.
+
+## Arquitectura
+
+Hexagonal ligera, con la dependencia siempre hacia dentro:
+
+```
+src/domain/          Reglas puras: tipos, esquemas Zod, funciones sin efectos
+src/application/     Casos de uso + puerto BookRepository (+ repositorio en memoria para tests)
+src/infrastructure/  Adaptadores: clientes Supabase, mapper y SupabaseBookRepository
+src/app/             Rutas, Server Actions y proxy (adaptador de entrada)
+src/components/      UI presentacional (props in, eventos out)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Detalles y decisiones en [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Equipo de agentes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+El proyecto se ha construido con un bucle orquestador, desarrollador y revisor:
 
-## Learn More
+- [AGENTS.md](AGENTS.md): orquestador y bucle de trabajo.
+- [.claude/agents/develop.md](.claude/agents/develop.md): programa cada tarea con sus tests.
+- [.claude/agents/testing.md](.claude/agents/testing.md): audita contra las directrices.
+- [docs/agents/DIRECTRICES.md](docs/agents/DIRECTRICES.md): contrato de calidad (`D-xx`).
+- [docs/agents/LOG.md](docs/agents/LOG.md): registro de rondas.
 
-To learn more about Next.js, take a look at the following resources:
+## Puesta en marcha
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Instala dependencias: `npm install` (Node 22 o superior).
+2. Crea un proyecto en Supabase y aplica las migraciones de `supabase/migrations/` (SQL Editor o `supabase db push`).
+   En Authentication, desactiva la confirmación por email si quieres entrar justo después de registrarte.
+3. Copia `.env.example` a `.env.local` y rellena:
+   - `NEXT_PUBLIC_SUPABASE_URL`: URL del proyecto.
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: clave pública (anon/publishable). Nunca uses la `service_role`.
+   - `E2E_EMAIL` y `E2E_PASSWORD`: usuario de prueba, solo para los tests e2e.
+4. `npm run dev` y abre http://localhost:3000.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+El build no necesita variables de entorno: se validan al crear el cliente de Supabase.
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Script                  | Qué hace                                       |
+| ----------------------- | ---------------------------------------------- |
+| `npm run dev`           | Servidor de desarrollo                         |
+| `npm run build`         | Build de producción                            |
+| `npm start`             | Sirve el build                                 |
+| `npm run lint`          | ESLint (sin warnings)                          |
+| `npm run typecheck`     | Genera tipos de rutas y ejecuta `tsc --noEmit` |
+| `npm test`              | Vitest (unitarios y componentes)               |
+| `npm run test:coverage` | Vitest con cobertura (dominio y aplicación)    |
+| `npm run test:e2e`      | Playwright (requiere `.env.local` y `E2E_*`)   |
+| `npm run format`        | Prettier                                       |
+| `npm run format:check`  | Comprueba el formato sin escribir              |

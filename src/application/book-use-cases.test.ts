@@ -2,14 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import type { Book } from "@/domain";
 import { makeBook } from "@/test/builders";
 import type { BookRepository } from "./book-repository";
-import {
-  addBook,
-  changeBookStatus,
-  deleteBook,
-  getBookStats,
-  listBooks,
-  rateBook,
-} from "./book-use-cases";
+import { addBook, changeBookStatus, deleteBook, getLibrary, rateBook } from "./book-use-cases";
 import { fixedClock } from "./clock";
 import { InMemoryBookRepository } from "./in-memory-book-repository";
 import type { Result } from "./result";
@@ -28,43 +21,6 @@ const failingRepository = (): BookRepository => {
 };
 
 let repo: InMemoryBookRepository;
-
-describe("listBooks", () => {
-  const oldPending = makeBook({
-    id: "1",
-    title: "Dune",
-    createdAt: new Date("2026-01-01T00:00:00Z"),
-  });
-  const newRead = makeBook({
-    id: "2",
-    title: "Ficciones",
-    status: "read",
-    createdAt: new Date("2026-03-01T00:00:00Z"),
-  });
-
-  beforeEach(() => {
-    repo = new InMemoryBookRepository(clock, [oldPending, newRead]);
-  });
-
-  it("returns books newest first", async () => {
-    expect(unwrap(await listBooks(repo)).map((book) => book.id)).toEqual(["2", "1"]);
-  });
-
-  it("applies the filter", async () => {
-    expect(unwrap(await listBooks(repo, { status: "pending" }))).toEqual([oldPending]);
-    expect(unwrap(await listBooks(repo, { query: "ficc" }))).toEqual([newRead]);
-  });
-
-  it("hides repository failures", async () => {
-    expect(await listBooks(failingRepository())).toEqual({
-      ok: false,
-      error: {
-        code: "unexpected",
-        message: "Algo ha salido mal. Inténtalo de nuevo en unos minutos.",
-      },
-    });
-  });
-});
 
 describe("addBook", () => {
   beforeEach(() => {
@@ -202,19 +158,58 @@ describe("deleteBook", () => {
   });
 });
 
-describe("getBookStats", () => {
-  it("computes stats with the injected clock", async () => {
-    repo = new InMemoryBookRepository(clock, [
-      makeBook({
-        id: "1",
+describe("getLibrary", () => {
+  it("returns filtered books newest first with stats computed over all books", async () => {
+    const older = makeBook({ id: "a", title: "Dune", status: "read", rating: 4, finishedAt: now });
+    const newer = makeBook({ id: "b", title: "Emma", createdAt: new Date("2026-03-01T10:00:00Z") });
+    const library = unwrap(
+      await getLibrary(new InMemoryBookRepository(clock, [older, newer]), clock, {
         status: "read",
-        rating: 4,
-        finishedAt: new Date("2026-02-01T00:00:00Z"),
       }),
-      makeBook({ id: "2", status: "pending" }),
-    ]);
+    );
+    expect(library.books.map((book) => book.id)).toEqual(["a"]);
+    expect(library.stats.total).toBe(2);
+    expect(library.stats.averageRating).toBe(4);
+  });
 
-    expect(unwrap(await getBookStats(repo, clock))).toEqual({
+  it("hides repository errors", async () => {
+    const result = await getLibrary(failingRepository(), clock);
+    expect(result).toMatchObject({ ok: false, error: { code: "unexpected" } });
+  });
+});
+
+describe("getLibrary ordering, filtering and stats", () => {
+  const oldPending = makeBook({
+    id: "1",
+    title: "Dune",
+    createdAt: new Date("2026-01-01T00:00:00Z"),
+  });
+  const newRead = makeBook({
+    id: "2",
+    title: "Ficciones",
+    status: "read",
+    rating: 4,
+    finishedAt: new Date("2026-02-01T00:00:00Z"),
+    createdAt: new Date("2026-03-01T00:00:00Z"),
+  });
+
+  beforeEach(() => {
+    repo = new InMemoryBookRepository(clock, [oldPending, newRead]);
+  });
+
+  it("returns books newest first", async () => {
+    expect(unwrap(await getLibrary(repo, clock)).books.map((book) => book.id)).toEqual(["2", "1"]);
+  });
+
+  it("applies the filter by status and by text", async () => {
+    expect(unwrap(await getLibrary(repo, clock, { status: "pending" })).books).toEqual([
+      oldPending,
+    ]);
+    expect(unwrap(await getLibrary(repo, clock, { query: "ficc" })).books).toEqual([newRead]);
+  });
+
+  it("computes stats with the injected clock over all books", async () => {
+    expect(unwrap(await getLibrary(repo, clock, { status: "pending" })).stats).toEqual({
       total: 2,
       byStatus: { pending: 1, reading: 0, read: 1 },
       averageRating: 4,
@@ -222,10 +217,13 @@ describe("getBookStats", () => {
     });
   });
 
-  it("hides repository failures", async () => {
-    expect(await getBookStats(failingRepository(), clock)).toMatchObject({
+  it("hides repository failures behind a generic message", async () => {
+    expect(await getLibrary(failingRepository(), clock)).toEqual({
       ok: false,
-      error: { code: "unexpected" },
+      error: {
+        code: "unexpected",
+        message: "Algo ha salido mal. Inténtalo de nuevo en unos minutos.",
+      },
     });
   });
 });

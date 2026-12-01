@@ -1,0 +1,2 @@
+<!-- #2f5d45 = --accent (light), #f7f3ea = --paper, #d9b25c = --star. SVG favicons cannot read CSS variables. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#2f5d45"/><path d="M9 8.5h10.5a2.5 2.5 0 0 1 2.5 2.5v12.5H11.5A2.5 2.5 0 0 1 9 21V8.5Z" fill="#f7f3ea"/><path d="M11.5 23.5H22V25H11.5A2.5 2.5 0 0 1 9 22.5v-1.5a2.5 2.5 0 0 0 2.5 2.5Z" fill="#d9b25c"/><path d="M12.5 12.5h6M12.5 15.5h4" stroke="#2f5d45" stroke-width="1.5" stroke-linecap="round"/></svg>

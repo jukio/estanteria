@@ -39,13 +39,14 @@ Una entrega se aprueba solo si **todas** las directrices obligatorias pasan.
 
 ## 4. Tests
 
-| ID   | Directriz                                                                                                                         |
-| ---- | --------------------------------------------------------------------------------------------------------------------------------- |
-| D-30 | Cada regla de dominio tiene al menos un test del caso feliz y uno del caso límite o de error.                                     |
-| D-31 | Los casos de uso se prueban con un repositorio en memoria (sin red).                                                              |
-| D-32 | Los componentes con interacción (formularios, filtros) tienen test con Testing Library, consultando por rol o etiqueta accesible. |
-| D-33 | Hay al menos un test e2e (Playwright) del flujo principal: login, crear libro, cambiar estado, borrar.                            |
-| D-34 | Los tests no dependen del orden ni de la hora real (fechas inyectadas o simuladas).                                               |
+| ID   | Directriz                                                                                                                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D-30 | Cada regla de dominio tiene al menos un test del caso feliz y uno del caso límite o de error.                                                                                        |
+| D-31 | Los casos de uso se prueban con un repositorio en memoria (sin red).                                                                                                                 |
+| D-32 | Los componentes con interacción (formularios, filtros) tienen test con Testing Library, consultando por rol o etiqueta accesible.                                                    |
+| D-33 | Hay al menos un test e2e (Playwright) del flujo principal: login, crear libro, cambiar estado, borrar.                                                                               |
+| D-34 | Los tests no dependen del orden ni de la hora real (fechas inyectadas o simuladas).                                                                                                  |
+| D-35 | Las Server Actions tienen tests con Supabase simulado: sin usuario no tocan el repositorio, la entrada inválida no llega al caso de uso y los errores internos no llegan al mensaje. |
 
 ## 5. UX y accesibilidad
 

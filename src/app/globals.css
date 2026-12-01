@@ -1,26 +1,156 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. "Reading nook": warm paper, deep ink, one forest-green accent and an amber for stars.
+ * Components use the semantic utilities generated below (bg-paper, text-ink, border-line...), never raw colors.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light;
+  --paper: oklch(0.972 0.014 85);
+  --surface: oklch(0.992 0.007 85);
+  --sunken: oklch(0.945 0.016 82);
+  --ink: oklch(0.25 0.02 60);
+  --ink-muted: oklch(0.46 0.02 65);
+  --line: oklch(0.895 0.018 80);
+  --line-strong: oklch(0.8 0.02 78);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --accent: oklch(0.42 0.085 155);
+  --accent-hover: oklch(0.36 0.085 155);
+  --accent-soft: oklch(0.925 0.035 155);
+  --accent-contrast: oklch(0.985 0.01 140);
+
+  --star: oklch(0.76 0.15 75);
+  /* Contrast >= 3:1 on --surface (WCAG 1.4.11): 3.2:1 light, 3.3:1 dark. */
+  --star-empty: oklch(0.64 0.03 80);
+
+  --danger: oklch(0.5 0.17 27);
+  --danger-soft: oklch(0.95 0.03 27);
+
+  --status-pending-bg: oklch(0.925 0.02 80);
+  --status-pending-fg: oklch(0.42 0.03 70);
+  --status-reading-bg: oklch(0.93 0.045 85);
+  --status-reading-fg: oklch(0.42 0.09 70);
+  --status-read-bg: oklch(0.925 0.035 155);
+  --status-read-fg: oklch(0.36 0.085 155);
+
+  --shadow-card-value:
+    0 1px 2px oklch(0.3 0.03 60 / 0.06), 0 4px 16px -6px oklch(0.3 0.03 60 / 0.1);
+  --shadow-lift-value:
+    0 2px 4px oklch(0.3 0.03 60 / 0.07), 0 12px 28px -10px oklch(0.3 0.03 60 / 0.18);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    color-scheme: dark;
+    --paper: oklch(0.2 0.012 60);
+    --surface: oklch(0.245 0.014 60);
+    --sunken: oklch(0.225 0.013 60);
+    --ink: oklch(0.94 0.012 85);
+    --ink-muted: oklch(0.72 0.015 80);
+    --line: oklch(0.33 0.015 60);
+    --line-strong: oklch(0.42 0.018 60);
+
+    --accent: oklch(0.74 0.11 155);
+    --accent-hover: oklch(0.8 0.11 155);
+    --accent-soft: oklch(0.3 0.04 155);
+    --accent-contrast: oklch(0.2 0.02 155);
+
+    --star: oklch(0.8 0.15 80);
+    --star-empty: oklch(0.56 0.02 60);
+
+    --danger: oklch(0.72 0.15 27);
+    --danger-soft: oklch(0.3 0.06 27);
+
+    --status-pending-bg: oklch(0.31 0.015 70);
+    --status-pending-fg: oklch(0.8 0.02 80);
+    --status-reading-bg: oklch(0.34 0.05 80);
+    --status-reading-fg: oklch(0.86 0.1 85);
+    --status-read-bg: oklch(0.31 0.05 155);
+    --status-read-fg: oklch(0.84 0.09 155);
+
+    --shadow-card-value: 0 1px 2px oklch(0 0 0 / 0.3), 0 6px 20px -8px oklch(0 0 0 / 0.5);
+    --shadow-lift-value: 0 2px 4px oklch(0 0 0 / 0.35), 0 14px 30px -10px oklch(0 0 0 / 0.6);
   }
 }
 
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-star: var(--star);
+  --color-star-empty: var(--star-empty);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-status-pending-bg: var(--status-pending-bg);
+  --color-status-pending-fg: var(--status-pending-fg);
+  --color-status-reading-bg: var(--status-reading-bg);
+  --color-status-reading-fg: var(--status-reading-fg);
+  --color-status-read-bg: var(--status-read-bg);
+  --color-status-read-fg: var(--status-read-fg);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+
+  --shadow-card: var(--shadow-card-value);
+  --shadow-lift: var(--shadow-lift-value);
+}
+
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

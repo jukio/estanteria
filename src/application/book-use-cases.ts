@@ -37,9 +37,6 @@ const updateBook = (repo: BookRepository, id: string, transform: (book: Book) =>
     return ok(await repo.update(transform(book)));
   });
 
-export const listBooks = (repo: BookRepository, filter: BookFilter = {}) =>
-  guard(async () => ok(sortBooks(filterBooks(await repo.list(), filter))));
-
 export const addBook = (repo: BookRepository, rawInput: unknown) =>
   guard(async () => {
     const parsed = newBookSchema.safeParse(rawInput);
@@ -70,5 +67,18 @@ export const deleteBook = (repo: BookRepository, id: string) =>
     return ok(undefined);
   });
 
-export const getBookStats = (repo: BookRepository, clock: Clock): Promise<Result<BookStats>> =>
-  guard(async () => ok(computeStats(await repo.list(), clock.now())));
+export type Library = { books: Book[]; stats: BookStats };
+
+/** Everything the library screen needs from a single read: filtered books plus global stats. */
+export const getLibrary = (
+  repo: BookRepository,
+  clock: Clock,
+  filter: BookFilter = {},
+): Promise<Result<Library>> =>
+  guard(async () => {
+    const all = await repo.list();
+    return ok({
+      books: sortBooks(filterBooks(all, filter)),
+      stats: computeStats(all, clock.now()),
+    });
+  });

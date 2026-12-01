@@ -1,3 +1,4 @@
+export * from "./auth-schemas";
 export * from "./book";
 export * from "./book-filter";
 export * from "./book-schemas";

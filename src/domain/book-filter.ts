@@ -1,6 +1,8 @@
 import type { Book } from "./book";
 import type { BookStatus } from "./book-status";
 
+export const SEARCH_QUERY_MAX_LENGTH = 100;
+
 export type BookFilter = {
   status?: BookStatus | "all";
   query?: string;

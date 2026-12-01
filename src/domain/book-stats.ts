@@ -27,7 +27,7 @@ export function computeStats(books: readonly Book[], now: Date): BookStats {
 }
 
 /** Calendar year as seen in the app's time zone, regardless of the server's. */
-const yearOf = (date: Date) =>
+export const yearOf = (date: Date) =>
   Number(
     new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: APP_TIME_ZONE }).format(date),
   );
